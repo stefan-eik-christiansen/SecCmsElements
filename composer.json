@@ -1,0 +1,33 @@
+{
+    "name": "sec/cmselements",
+    "description": "Additional CMS blocks and elements.",
+    "version": "1.0.3",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Stefan Eik Christiansen",
+            "homepage": "https://uxcart.de/"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.6.0",
+        "shopware/storefront": "~6.6.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Sec\\": "src/"
+        }
+    },
+    "extra": {
+        "shopware-plugin-class": "Sec\\SecCmsElements",
+        "label": {
+            "de-DE": "SEC CMS Elements",
+            "en-GB": "SEC CMS Elements"
+        },
+        "description": {
+            "de-DE": "Erweitert Erlebniswelten um einen Tabs-Block mit frei wählbaren CMS-Elementen.",
+            "en-GB": "Adds a tabs block with freely selectable CMS elements to shopping experiences."
+        }
+    }
+}

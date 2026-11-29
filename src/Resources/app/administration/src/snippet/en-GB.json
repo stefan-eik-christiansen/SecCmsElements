@@ -1,0 +1,27 @@
+{
+    "apps": {
+        "sw-cms": {
+            "detail": {
+                "label": {
+                    "blockCategory": {
+                        "sec-elements": "SEC Elements"
+                    }
+                }
+            }
+        }
+    },
+    "secCmsElements": {
+        "block": {
+            "tabs": "Tabs"
+        },
+        "tabs": {
+            "add": "Add tab",
+            "empty": "No CMS element has been selected for this tab yet.",
+            "label": "Tab name",
+            "remove": "Remove tab",
+            "tabPrefix": "Tab",
+            "preserveHeight": "Maintain tallest tab height",
+            "preserveHeightHelp": "Prevents following content from shifting when switching tabs."
+        }
+    }
+}

@@ -1,0 +1,46 @@
+{% block block_sec_tabs %}
+    {% set configuredTabs = block.customFields.secCmsElementsTabs|default([]) %}
+    {% set tabs = configuredTabs|length ? configuredTabs : [
+        { 'slot': 'tab1', 'title': 'Tab 1' },
+        { 'slot': 'tab2', 'title': 'Tab 2' }
+    ] %}
+
+    {% set preserveHeight = block.customFields.secCmsElementsPreserveHeight|default(false) %}
+
+    <div class="col-12" data-cms-block-id="{{ block.id }}">
+        <div class="sec-cms-tabs{% if preserveHeight %} sec-cms-tabs--preserve-height{% endif %}"
+             {% if preserveHeight %}style="--sec-cms-tabs-count: {{ tabs|length }};"{% endif %}
+             aria-label="Tabs">
+            {% for tab in tabs %}
+                {% set element = block.slots.getSlot(tab.slot) %}
+                {% if element %}
+                    {% set tabId = 'sec-tab-' ~ block.id ~ '-' ~ tab.slot %}
+                    <div class="sec-cms-tabs__item">
+                        <input
+                            class="sec-cms-tabs__input"
+                            type="radio"
+                            name="sec-tabs-{{ block.id }}"
+                            id="{{ tabId }}"
+                            aria-controls="{{ tabId }}-panel"
+                            {% if loop.first %}checked="checked"{% endif %}
+                        >
+                        <label class="sec-cms-tabs__label" for="{{ tabId }}" id="{{ tabId }}-label">
+                            {{ tab.title|default('Tab ' ~ loop.index) }}
+                        </label>
+                        <div
+                            class="sec-cms-tabs__panel"
+                            id="{{ tabId }}-panel"
+                            role="region"
+                            aria-labelledby="{{ tabId }}-label"
+                            data-cms-element-id="{{ element.id }}"
+                        >
+                            {% if element.type != 'sec-tab-placeholder' %}
+                                {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

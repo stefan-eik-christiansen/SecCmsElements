@@ -1,0 +1,64 @@
+{% block sw_cms_block_sec_tabs %}
+    <div class="sw-cms-block-sec-tabs">
+        {% block sw_cms_block_sec_tabs_navigation %}
+            <nav class="sw-cms-block-sec-tabs__navigation" :aria-label="$tc('secCmsElements.block.tabs')">
+                <button
+                    v-for="tab in tabs"
+                    :key="tab.slot"
+                    class="sw-cms-block-sec-tabs__tab"
+                    :class="{ 'is--active': activeTab && activeTab.slot === tab.slot }"
+                    type="button"
+                    @click.stop="setActiveTab(tab.slot)"
+                >
+                    {{ tab.title || $tc('secCmsElements.tabs.tabPrefix') }}
+                </button>
+                <button
+                    class="sw-cms-block-sec-tabs__add"
+                    type="button"
+                    @click.stop="addTab"
+                >
+                    <sw-icon name="regular-plus-circle" size="14" />
+                    {{ $tc('secCmsElements.tabs.add') }}
+                </button>
+            </nav>
+        {% endblock %}
+
+        {% block sw_cms_block_sec_tabs_edit %}
+            <div v-if="activeTab" class="sw-cms-block-sec-tabs__edit">
+                <sw-text-field
+                    :key="activeTab.slot"
+                    :value="activeTab.title"
+                    :label="$tc('secCmsElements.tabs.label')"
+                    @update:value="updateTabName(activeTab.slot, $event)"
+                />
+                <div class="sw-cms-block-sec-tabs__actions">
+                    <sw-button
+                        size="small"
+                        variant="danger"
+                        :disabled="!canRemoveTab"
+                        @click.stop="removeTab"
+                    >
+                        {{ $tc('secCmsElements.tabs.remove') }}
+                    </sw-button>
+                </div>
+            </div>
+        {% endblock %}
+
+        {% block sw_cms_block_sec_tabs_settings %}
+            <div class="sw-cms-block-sec-tabs__settings">
+                <sw-switch-field
+                    :value="preserveHeight"
+                    :label="$tc('secCmsElements.tabs.preserveHeight')"
+                    :help-text="$tc('secCmsElements.tabs.preserveHeightHelp')"
+                    @update:value="updatePreserveHeight"
+                />
+            </div>
+        {% endblock %}
+
+        {% block sw_cms_block_sec_tabs_content %}
+            <div v-if="activeTab" class="sw-cms-block-sec-tabs__content">
+                <slot :name="activeTab.slot"></slot>
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,89 @@
+.sec-cms-tabs {
+    align-items: stretch;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    width: 100%;
+
+    &__input {
+        height: 1px;
+        opacity: 0;
+        position: absolute;
+        width: 1px;
+    }
+
+    &__item {
+        display: contents;
+    }
+
+    &__label {
+        background-color: transparent;
+        border: 1px solid transparent;
+        border-bottom: 0;
+        color: inherit;
+        cursor: pointer;
+        margin-bottom: 0;
+        order: 1;
+        padding: 0.75rem 1rem;
+    }
+
+    &__panel {
+        border-top: 1px solid var(--bs-border-color, #dee2e6);
+        display: none;
+        flex: 0 0 100%;
+        min-width: 0;
+        order: 2;
+        padding: 1.25rem 0;
+        width: 100%;
+    }
+
+    &__input:checked + &__label {
+        border-bottom: 2px solid var(--bs-primary, #008490);
+        color: var(--bs-primary, #008490);
+        font-weight: 600;
+    }
+
+    &__input:checked + &__label + &__panel {
+        display: block;
+    }
+
+    &__input:focus-visible + &__label {
+        outline: 2px solid var(--bs-primary, #008490);
+        outline-offset: -2px;
+    }
+}
+
+.sec-cms-tabs--preserve-height {
+    display: grid;
+    grid-template-columns: repeat(var(--sec-cms-tabs-count, 2), minmax(0, 1fr));
+    grid-template-rows: auto auto;
+
+    .sec-cms-tabs__label {
+        border-bottom: 2px solid transparent;
+        font-weight: 600;
+        grid-row: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .sec-cms-tabs__panel {
+        align-self: start;
+        display: block;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        visibility: hidden;
+    }
+
+    .sec-cms-tabs__input:not(:checked) + .sec-cms-tabs__label + .sec-cms-tabs__panel {
+        pointer-events: none;
+        visibility: hidden;
+
+        * {
+            visibility: hidden !important;
+        }
+    }
+
+    .sec-cms-tabs__input:checked + .sec-cms-tabs__label + .sec-cms-tabs__panel {
+        visibility: visible;
+    }
+}
